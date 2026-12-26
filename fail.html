@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff6b4a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="turingshop">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>결제 실패 - turingshop</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <div class="center-box">
+      <div class="icon">😢</div>
+      <h1>결제가 완료되지 않았어요</h1>
+      <p class="sub" id="reason"></p>
+      <a class="btn" href="index.html">상품 목록으로</a>
+    </div>
+  </main>
+  <script type="module">
+    import { supabase, renderNav } from './js/supabase.js';
+    await renderNav();
+    // 토스가 알려준 실패 이유를 보여준다
+    const q = new URLSearchParams(location.search);
+    document.getElementById('reason').textContent = q.get('message') ?? '결제가 취소되었거나 실패했어요.';
+    // 결제 대기 중이던 주문을 "결제 취소"로 정리한다
+    const orderId = q.get('orderId');
+    if (orderId) {
+      await supabase.functions.invoke('confirm-payment', { body: { action: 'cancel', orderId } });
+    }
+  </script>
+</body>
+</html>

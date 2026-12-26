@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff6b4a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="turingshop">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>turingshop</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="hero-eyebrow">turingshop에 오신 걸 환영해요</p>
+        <h1>일상에 작은 즐거움을<br>더해 보세요</h1>
+        <p class="hero-desc">스티커부터 티셔츠까지, 마음에 드는 굿즈를 골라 바로 결제할 수 있어요.</p>
+        <a class="btn" href="#goods">굿즈 보러 가기</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="images/mug.svg" alt="">
+        <img src="images/tshirt.svg" alt="">
+        <img src="images/sticker.svg" alt="">
+      </div>
+    </section>
+
+    <h2 class="section-title" id="goods">굿즈 둘러보기</h2>
+    <p class="sub">마음에 드는 굿즈를 골라 바로 결제해 보세요. (토스 테스트 결제라 실제 돈은 나가지 않아요)</p>
+    <div class="grid" id="products"><p class="empty">불러오는 중…</p></div>
+  </main>
+  <script type="module" src="js/shop.js"></script>
+</body>
+</html>
